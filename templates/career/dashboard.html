@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SkillSync AI{% endblock %}
+{% block content %}
+<div class="container" style="padding-top: 3rem;">
+  <!-- Welcome Banner -->
+  <section class="panel" style="background: linear-gradient(135deg, var(--brand-600), var(--brand-700)); color: white; border: none; padding: 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem;">
+    <div style="flex: 1; min-width: 300px;">
+      <h1 style="color: white; font-size: 2.5rem; margin-bottom: 1rem;">Welcome back, {{ user.username }}!</h1>
+      <p style="opacity: 0.9; font-size: 1.1rem; max-width: 500px;">Your career readiness journey is in full swing. Keep practicing to boost your scores and visibility.</p>
+    </div>
+    <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); padding: 2rem; border-radius: var(--radius-lg); text-align: center; border: 1px solid rgba(255,255,255,0.2); min-width: 220px;">
+      <span style="font-weight: 700; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1em; opacity: 0.8;">Readiness Score</span>
+      <div style="font-size: 4rem; font-weight: 800; margin: 0.5rem 0;">{% if profile %}{{ profile.interview_readiness_score }}{% else %}{{ metrics.avg_readiness|floatformat:0 }}{% endif %}%</div>
+      <div style="font-weight: 600; background: rgba(255,255,255,0.2); display: inline-block; padding: 0.25rem 1rem; border-radius: 20px; font-size: 0.85rem;">
+        {% if profile %}{{ profile.get_role_display }}{% else %}Platform Average{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics -->
+  <section class="metric-grid">
+    <div class="metric-card">
+      <i class="fas fa-user-graduate"></i>
+      <h4>Total Students</h4>
+      <div class="value">{{ metrics.students }}</div>
+    </div>
+    <div class="metric-card">
+      <i class="fas fa-chalkboard-teacher"></i>
+      <h4>Verified Mentors</h4>
+      <div class="value">{{ metrics.mentors }}</div>
+    </div>
+    <div class="metric-card">
+      <i class="fas fa-cubes"></i>
+      <h4>Active Modules</h4>
+      <div class="value">{{ metrics.modules }}</div>
+    </div>
+    <div class="metric-card">
+      <i class="fas fa-bullseye"></i>
+      <h4>Avg Readiness</h4>
+      <div class="value">{{ metrics.avg_readiness|floatformat:0 }}%</div>
+    </div>
+  </section>
+
+  <!-- Activity Grid -->
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 2rem;">
+    <!-- Recent Practice -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2 style="font-size: 1.25rem;"><i class="fas fa-history" style="margin-right: 0.75rem; color: var(--brand-600);"></i> Recent Practice</h2>
+        <a href="{% url 'skill-modules' %}" class="btn btn-link" style="padding: 0; font-size: 0.85rem;">View All</a>
+      </div>
+      <div class="list-container">
+        {% for session in recent_sessions %}
+          <div class="list-item">
+            <div>
+              <div style="font-weight: 700;">{{ session.module.title }}</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">{{ session.student.username }} · {{ session.module.get_category_display }}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="color: var(--brand-600); font-weight: 800; font-size: 1.1rem;">{{ session.score }}%</div>
+            </div>
+          </div>
+        {% empty %}
+          <p style="color: var(--text-muted); text-align: center; padding: 2rem;">No practice sessions recorded yet.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Top Candidates -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2 style="font-size: 1.25rem;"><i class="fas fa-trophy" style="margin-right: 0.75rem; color: var(--accent-600);"></i> Top Candidates</h2>
+        <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 500;">LIVE RANKINGS</span>
+      </div>
+      <div class="list-container">
+        {% for candidate in top_candidates %}
+          <div class="list-item">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="width: 36px; height: 36px; background: var(--neutral-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--neutral-600); font-size: 0.8rem;">
+                {{ forloop.counter }}
+              </div>
+              <div>
+                <div style="font-weight: 700;">{{ candidate.candidate.get_full_name|default:candidate.candidate.username }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">{{ candidate.candidate.userprofile.target_role|default:"Career-ready candidate" }}</div>
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div style="color: var(--accent-600); font-weight: 800; font-size: 1.1rem;">{{ candidate.overall_score }}%</div>
+            </div>
+          </div>
+        {% empty %}
+          <p style="color: var(--text-muted); text-align: center; padding: 2rem;">No candidate scores available.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

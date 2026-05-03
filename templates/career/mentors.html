@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Mentors | SkillSync AI{% endblock %}
+{% block content %}
+<div class="container">
+<section class="page-heading" style="padding-top: 4rem;">
+  <h1 style="font-size: 3rem; margin-bottom: 1rem;">Mentorship Network</h1>
+  <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 700px;">Connect with verified industry experts for personalized guidance and career-boosting referrals.</p>
+</section>
+
+<section class="grid-3" style="margin-top: 3rem;">
+  {% for mentor in mentors %}
+    <article class="card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+        <div class="card-icon" style="margin-bottom: 0;"><i class="fas fa-user-tie"></i></div>
+        <span style="background: var(--brand-50); color: var(--brand-600); font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase;">
+          {% if mentor.referral_available %}Referrals Open{% else %}Mentorship{% endif %}
+        </span>
+      </div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">{{ mentor.user.get_full_name|default:mentor.user.username }}</h2>
+      <p style="font-weight: 600; color: var(--accent-600); margin-bottom: 1rem;">{{ mentor.expertise }} · {{ mentor.years_experience }} Years Exp.</p>
+      <p style="font-size: 0.95rem; color: var(--text-muted); min-height: 80px;">{{ mentor.bio }}</p>
+      <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+        <button class="btn btn-outline-sm" style="width: 100%;">Connect Profile</button>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-top: 4rem;">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 style="font-size: 1.25rem;"><i class="fas fa-paper-plane" style="margin-right: 0.75rem; color: var(--brand-600);"></i> Request Guidance</h2>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <p style="color: var(--accent-600); font-size: 0.8rem; margin-top: 0.5rem;">{{ field.errors.0 }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary" type="submit" style="width: 100%;">Send Mentorship Request</button>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <h2 style="font-size: 1.25rem;"><i class="fas fa-clock" style="margin-right: 0.75rem; color: var(--accent-600);"></i> My Requests</h2>
+    </div>
+    <div class="list-container">
+      {% for request_item in my_requests %}
+        <div class="list-item">
+          <div>
+            <div style="font-weight: 700;">{{ request_item.mentor.user.get_full_name|default:request_item.mentor.user.username }}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">{{ request_item.created_at|date:"M d, Y" }}</div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-weight: 700; color: var(--brand-600);">{{ request_item.get_status_display }}</span>
+          </div>
+        </div>
+      {% empty %}
+        <p style="color: var(--text-muted); text-align: center; padding: 3rem;">No pending requests found.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+  /* Local override for form fields in this template to match the new system */
+  input, select, textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: white;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 4px var(--brand-50);
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Complete Your Profile - SkillSync AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-shell panel" style="max-width: 600px;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <div style="width: 64px; height: 64px; background: var(--brand-50); color: var(--brand-600); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1.5rem;">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">Complete {{ role_name }} Profile</h2>
+            <p style="color: var(--text-muted);">Please provide your professional details and verification documents.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <p style="color: var(--accent-600); font-size: 0.8rem; font-weight: 600; margin-top: 0.5rem;">
+                            <i class="fas fa-exclamation-circle"></i> {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div style="background: var(--neutral-50); padding: 1.5rem; border-radius: var(--radius-md); border: 1px dashed var(--border); margin: 2rem 0;">
+                <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-shield-alt" style="color: var(--accent-600);"></i> Verification Required</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Our team will manually review your documents to verify your role. Once verified, you will receive full access to the platform's features.</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+                Submit Profile & Documents
+            </button>
+            <a href="{% url 'select-role' %}" class="btn btn-link" style="width: 100%; margin-top: 1rem;">Go Back</a>
+        </form>
+    </div>
+</div>
+
+<style>
+    input, select, textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        font-family: inherit;
+        font-size: 1rem;
+        background-color: white;
+    }
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--brand-600);
+        box-shadow: 0 0 0 4px var(--brand-50);
+    }
+</style>
+{% endblock %}

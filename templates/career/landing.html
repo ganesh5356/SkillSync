@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}SkillSync AI - Professional Career Readiness Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <h1>Sync Your Skills with <span style="color: var(--brand-600);">Real-World</span> Demands</h1>
+    <p>Bridge the gap between academic learning and industry expectations with our AI-powered career readiness ecosystem.</p>
+    <div class="nav-actions" style="justify-content: center; gap: 1.5rem;">
+      <a href="{% url 'register' %}" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+        Get Started Free <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+      </a>
+      <a href="#features" class="btn btn-outline-sm" style="padding: 1rem 2.5rem; font-size: 1.1rem; border-width: 2px;">
+        Explore Features
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" style="padding: 6rem 0; background-color: white;">
+  <div class="container">
+    <div class="section-header">
+      <h2>Professional Features</h2>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Everything you need to accelerate your career readiness in one unified platform.</p>
+    </div>
+    
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-robot"></i></div>
+        <h3>AI Mock Interviews</h3>
+        <p>Advanced AI evaluation of your responses with real-time feedback on content, tone, and technical accuracy.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-file-invoice"></i></div>
+        <h3>Resume Analysis</h3>
+        <p>Smart ATS-style matching against specific job descriptions. Identify keyword gaps and optimize for recruiters.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-users"></i></div>
+        <h3>Mentor Network</h3>
+        <p>Connect with verified professionals for personalized guidance, referral requests, and industry insights.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Readiness Tracking</h3>
+        <p>Visual dashboards that map your progress across coding, aptitude, and communication skills.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+        <h3>Recruiter Pipeline</h3>
+        <p>Showcase your verified readiness scores directly to recruiters and get noticed by top hiring teams.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Skill Modules</h3>
+        <p>Targeted practice sessions designed to boost your core competencies in high-demand technical areas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" style="padding: 8rem 0;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 4rem; align-items: center;">
+      <div>
+        <span style="color: var(--brand-600); font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem;">The Mission</span>
+        <h2 style="font-size: 2.5rem; margin: 1rem 0 1.5rem;">Empowering the <span style="color: var(--accent-600);">Next Generation</span> of Global Talent</h2>
+        <p style="margin-bottom: 1.5rem; font-size: 1.1rem; color: var(--neutral-800);">SkillSync AI is born from the realization that academic excellence alone isn't enough for the modern workforce.</p>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">We provide the tools, data, and connections necessary to ensure that every student has a clear, actionable path to professional success.</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i class="fas fa-check-circle" style="color: var(--accent-600);"></i>
+            <span style="font-weight: 600;">AI-Driven Scoring</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i class="fas fa-check-circle" style="color: var(--accent-600);"></i>
+            <span style="font-weight: 600;">Verified Referrals</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i class="fas fa-check-circle" style="color: var(--accent-600);"></i>
+            <span style="font-weight: 600;">ATS Optimization</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <i class="fas fa-check-circle" style="color: var(--accent-600);"></i>
+            <span style="font-weight: 600;">Direct Hiring</span>
+          </div>
+        </div>
+      </div>
+      <div style="position: relative;">
+        <div style="background: linear-gradient(135deg, var(--brand-600), var(--brand-700)); border-radius: var(--radius-lg); padding: 4rem; color: white; box-shadow: var(--shadow-xl);">
+          <h3 style="font-size: 2rem; margin-bottom: 1.5rem;">Ready to sync your potential?</h3>
+          <p style="opacity: 0.9; margin-bottom: 2.5rem;">Join thousands of students and mentors building the future of recruitment.</p>
+          <a href="{% url 'register' %}" class="btn" style="background: white; color: var(--brand-600); width: 100%; font-size: 1.1rem;">
+            Create Your Account
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

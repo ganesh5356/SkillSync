@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Skill Modules | SkillSync AI{% endblock %}
+{% block content %}
+<div class="container">
+<section class="page-heading" style="padding-top: 4rem;">
+  <h1 style="font-size: 3rem; margin-bottom: 1rem;">Skill-Building Modules</h1>
+  <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 700px;">Practice aptitude, coding, and communication to boost your career readiness score.</p>
+</section>
+
+<section class="grid-3" style="margin-top: 3rem;">
+  {% for module in modules %}
+    <article class="card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+        <div class="card-icon" style="margin-bottom: 0;">
+            <i class="fas {% if module.category == 'aptitude' %}fa-brain{% elif module.category == 'coding' %}fa-code{% else %}fa-comments{% endif %}"></i>
+        </div>
+        <span style="background: var(--brand-50); color: var(--brand-600); font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 20px; text-transform: uppercase;">
+          {{ module.get_category_display }}
+        </span>
+      </div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;">{{ module.title }}</h2>
+      <p style="font-size: 0.95rem; color: var(--text-muted); min-height: 60px; margin-bottom: 1.5rem;">{{ module.description }}</p>
+      <div style="margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--neutral-600);">
+        <span><i class="fas fa-layer-group" style="margin-right: 0.4rem;"></i> {{ module.difficulty }}</span>
+        <span><i class="fas fa-clock" style="margin-right: 0.4rem;"></i> {{ module.estimated_minutes }} min</span>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-top: 4rem;">
+  <div class="panel">
+    <div class="panel-header">
+      <h2 style="font-size: 1.25rem;"><i class="fas fa-plus-circle" style="margin-right: 0.75rem; color: var(--brand-600);"></i> Record Progress</h2>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary" type="submit" style="width: 100%;">Save Practice Session</button>
+    </form>
+  </div>
+  <div class="panel">
+    <div class="panel-header">
+      <h2 style="font-size: 1.25rem;"><i class="fas fa-history" style="margin-right: 0.75rem; color: var(--accent-600);"></i> Recent Sessions</h2>
+    </div>
+    <div class="list-container">
+      {% for session in sessions %}
+        <div class="list-item">
+          <div>
+            <div style="font-weight: 700;">{{ session.module.title }}</div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">{{ session.module.get_category_display }} · {{ session.created_at|date:"M d, Y" }}</div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-weight: 800; color: var(--brand-600); font-size: 1.1rem;">{{ session.score }}%</span>
+          </div>
+        </div>
+      {% empty %}
+        <p style="color: var(--text-muted); text-align: center; padding: 3rem;">No sessions recorded yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+  input, select, textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: white;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 4px var(--brand-50);
+  }
+</style>
+{% endblock %}

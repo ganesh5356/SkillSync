@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Recruiter Dashboard | SkillSync AI{% endblock %}
+{% block content %}
+<div class="container">
+<section class="page-heading" style="padding-top: 4rem;">
+  <h1 style="font-size: 3rem; margin-bottom: 1rem;">Candidate Rankings</h1>
+  <p style="color: var(--text-muted); font-size: 1.25rem; max-width: 700px;">Identify top-tier talent through verified performance metrics and AI-driven readiness scoring.</p>
+</section>
+
+<section class="panel" style="padding: 0; overflow: hidden; border-radius: var(--radius-lg);">
+  <div class="panel-header" style="padding: 1.5rem 2rem; margin-bottom: 0;">
+    <h2 style="font-size: 1.25rem;"><i class="fas fa-users-cog" style="margin-right: 0.75rem; color: var(--brand-600);"></i> Talent Pipeline</h2>
+    <div class="nav-actions">
+        <button class="btn btn-outline-sm"><i class="fas fa-filter" style="margin-right: 0.5rem;"></i> Filter</button>
+        <button class="btn btn-primary-sm"><i class="fas fa-download" style="margin-right: 0.5rem;"></i> Export CSV</button>
+    </div>
+  </div>
+  
+  <div class="data-table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr style="background: var(--neutral-50);">
+          <th style="padding-left: 2rem;">Rank</th>
+          <th>Candidate</th>
+          <th>Target Role</th>
+          <th>Aptitude</th>
+          <th>Coding</th>
+          <th>Comm.</th>
+          <th>Resume</th>
+          <th>Interview</th>
+          <th style="padding-right: 2rem;">Overall</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for candidate in candidates %}
+          <tr>
+            <td style="padding-left: 2rem;">
+                <span style="width: 28px; height: 28px; background: {% if forloop.counter <= 3 %}var(--brand-50){% else %}var(--neutral-100){% endif %}; color: {% if forloop.counter <= 3 %}var(--brand-600){% else %}var(--neutral-600){% endif %}; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem;">
+                    {{ forloop.counter }}
+                </span>
+            </td>
+            <td>
+                <div style="font-weight: 700;">{{ candidate.candidate.get_full_name|default:candidate.candidate.username }}</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Joined {{ candidate.candidate.date_joined|date:"M Y" }}</div>
+            </td>
+            <td><span class="btn-outline-sm" style="padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem;">{{ candidate.candidate.userprofile.target_role|default:"Open to Roles" }}</span></td>
+            <td><div style="width: 40px; text-align: center;">{{ candidate.aptitude_score }}</div></td>
+            <td><div style="width: 40px; text-align: center;">{{ candidate.coding_score }}</div></td>
+            <td><div style="width: 40px; text-align: center;">{{ candidate.communication_score }}</div></td>
+            <td><div style="width: 40px; text-align: center;">{{ candidate.resume_score }}</div></td>
+            <td><div style="width: 40px; text-align: center;">{{ candidate.interview_score }}</div></td>
+            <td style="padding-right: 2rem;">
+              <strong style="color: var(--brand-600); font-size: 1.1rem;">{{ candidate.overall_score }}%</strong>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="9" style="text-align: center; padding: 4rem; color: var(--text-muted);">No candidate data available in the pipeline.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+
+<style>
+    .data-table-wrapper {
+        overflow-x: auto;
+    }
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .data-table th {
+        text-align: left;
+        padding: 1.25rem 1rem;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+    }
+    .data-table td {
+        padding: 1.25rem 1rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+    }
+    .data-table tbody tr:hover {
+        background-color: var(--neutral-50);
+    }
+</style>
+{% endblock %}

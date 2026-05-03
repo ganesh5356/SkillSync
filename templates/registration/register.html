@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - SkillSync AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-shell panel">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+            <div style="width: 64px; height: 64px; background: var(--brand-50); color: var(--brand-600); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1.5rem;">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Create Your Account</h2>
+            <p style="color: var(--text-muted);">Join the elite network of career-ready talent.</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    <input type="{{ field.field.widget.input_type|default:'text' }}" 
+                           name="{{ field.html_name }}" 
+                           id="{{ field.id_for_label }}" 
+                           class="form-control"
+                           {% if field.field.required %}required{% endif %}
+                           {% if field.value %}value="{{ field.value }}"{% endif %}>
+                    
+                    {% if field.help_text %}
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem;">{{ field.help_text }}</p>
+                    {% endif %}
+                    
+                    {% for error in field.errors %}
+                        <p style="color: var(--accent-600); font-size: 0.8rem; font-weight: 600; margin-top: 0.5rem;">
+                            <i class="fas fa-exclamation-circle" style="margin-right: 0.25rem;"></i> {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 1rem;">
+                Create Account
+            </button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+            <p style="font-size: 0.95rem; color: var(--text-muted);">Already have an account? <a href="{% url 'login' %}" style="color: var(--brand-600); font-weight: 700;">Log in here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
