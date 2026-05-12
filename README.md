@@ -73,3 +73,5 @@ Demo users created by `seed_demo`:
 - `student_demo` / `skillsync123`
 - `mentor_demo` / `skillsync123`
 - `recruiter_demo` / `skillsync123`
+
+!Thank you for reviewing my code.
